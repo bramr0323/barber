@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería El Charapa | Perfil QR Premium</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/6.6.6/css/flag-icons.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(145deg, #000000, #1a1a1a);
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Fondo animado con destellos dorados */
+    .bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.15), transparent 70%),
+                  radial-gradient(circle at 70% 70%, rgba(255,215,0,0.1), transparent 70%);
+      animation: pulseBg 6s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes pulseBg {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Pantalla de introducción */
+    .intro {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #000000, #1a1a1a);
+      z-index: 10;
+      animation: fadeOut 1.5s ease-out 3s forwards;
+    }
+
+    .intro-logo {
+      width: clamp(120px, 40vw, 180px);
+      height: clamp(120px, 40vw, 180px);
+      border-radius: 20px;
+      background: radial-gradient(circle, #111 40%, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.3);
+      animation: zoomIn 2s ease-out;
+    }
+
+    .intro-logo img {
+      width: clamp(70px, 25vw, 120px);
+      height: clamp(70px, 25vw, 120px);
+      object-fit: contain;
+      animation: shine 2s ease-in-out infinite;
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shine {
+      0%, 100% { filter: drop-shadow(0 0 10px gold); }
+      50% { filter: drop-shadow(0 0 25px gold); }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Pantalla principal */
+    .main {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-out 3.2s forwards;
+      padding: 20px;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .profile-pic {
+      width: clamp(100px, 30vw, 120px);
+      height: clamp(100px, 30vw, 120px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid gold;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+      margin-bottom: clamp(15px, 4vw, 20px);
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-size: clamp(1.5rem, 6vw, 1.8rem);
+      font-weight: bold;
+      color: gold;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      margin-bottom: clamp(5px, 2vw, 10px);
+    }
+
+    .desc {
+      color: #ccc;
+      font-size: clamp(0.9rem, 4vw, 1rem);
+      margin-bottom: clamp(20px, 6vw, 30px);
+      max-width: 90%;
+      line-height: 1.4;
+    }
+
+    .social-links {
+      display: flex;
+      gap: clamp(10px, 4vw, 20px);
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .social-links a {
+      width: clamp(50px, 15vw, 60px);
+      height: clamp(50px, 15vw, 60px);
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      box-shadow: 0 0 10px rgba(255,215,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 25px rgba(255,215,0,0.6);
+      background: gold;
+    }
+
+    .social-links img {
+      width: clamp(20px, 8vw, 30px);
+      height: clamp(20px, 8vw, 30px);
+      filter: brightness(0) invert(1);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover img {
+      filter: brightness(1) invert(0);
+    }
+
+    /* WhatsApp Flotante Circular */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 70px;
+      height: 70px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 25px rgba(37, 211, 102, 0.7);
+      z-index: 100;
+      animation: float 3s ease-in-out infinite;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation-delay: 4s;
+      animation-fill-mode: forwards;
+      border: 3px solid white;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 35px rgba(37, 211, 102, 0.9);
+      background: #1da851;
+    }
+
+    .whatsapp-float img {
+      width: 35px;
+      height: 35px;
+      filter: brightness(0) invert(1);
+      transition: transform 0.3s ease;
+    }
+
+    .whatsapp-float:hover img {
+      transform: scale(1.1);
+    }
+
+    @keyframes float {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Efecto de pulso alrededor del círculo */
+    .whatsapp-float::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #25D366;
+      animation: pulse 2s infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      70% {
+        transform: scale(1.3);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    /* Burbuja de texto mejorada */
+    .whatsapp-text {
+      position: absolute;
+      bottom: 90px;
+      right: 0;
+      background: white;
+      color: #25D366;
+      padding: 10px 15px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      border: 1px solid #e0e0e0;
+    }
+
+    .whatsapp-float:hover .whatsapp-text {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .whatsapp-text::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 25px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 8px solid white;
+    }
+
+    /* Icono de Compartir Circular Amarillo */
+    .share-button {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+      z-index: 100;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeInShare 0.5s ease-out 4s forwards;
+    }
+
+    .share-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+      background: linear-gradient(135deg, #FFA500, #FF8C00);
+    }
+
+    .share-icon {
+      width: 25px;
+      height: 25px;
+      filter: brightness(0) invert(1);
+    }
+
+    @keyframes fadeInShare {
+      to { opacity: 1; }
+    }
+
+    /* Popup de Compartir */
+    .share-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .share-popup.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .popup-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .close-popup {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.3s ease;
+    }
+
+    .close-popup:hover {
+      color: #333;
+    }
+
+    .country-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      transition: border-color 0.3s ease;
+    }
+
+    .country-selector:focus-within {
+      border-color: #FFD700;
+    }
+
+    .flag-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 80px;
+    }
+
+    .country-code {
+      font-weight: 600;
+      color: #333;
+      min-width: 40px;
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      padding: 5px;
+      color: #333;
+      background: transparent;
+    }
+
+    .phone-input::placeholder {
+      color: #999;
+    }
+
+    .instructions {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 15px;
+      text-align: center;
+      background: #f8f8f8;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .share-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1da851;
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    /* Overlay para el popup */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Media Queries para ajustes específicos */
+    @media (max-width: 480px) {
+      .social-links {
+        gap: 12px;
+      }
+      
+      .social-links a {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .desc {
+        margin-bottom: 25px;
+      }
+      
+      .whatsapp-float {
+        width: 65px;
+        height: 65px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .whatsapp-float img {
+        width: 32px;
+        height: 32px;
+      }
+      
+      .whatsapp-text {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        bottom: 80px;
+      }
+      
+      .share-button {
+        width: 50px;
+        height: 50px;
+        top: 20px;
+        right: 20px;
+      }
+      
+      .share-icon {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .social-links {
+        gap: 10px;
+      }
+      
+      .social-links a {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .social-links img {
+        width: 22px;
+        height: 22px;
+      }
+      
+      .whatsapp-float {
+        width: 60px;
+        height: 60px;
+        bottom: 15px;
+        right: 15px;
+      }
+      
+      .whatsapp-float img {
+        width: 28px;
+        height: 28px;
+      }
+      
+      .share-button {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+      }
+      
+      .share-icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main {
+        max-width: 600px;
+      }
+      
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+      }
+      
+      .name {
+        font-size: 2rem;
+      }
+      
+      .desc {
+        font-size: 1.1rem;
+      }
+      
+      .whatsapp-float {
+        width: 75px;
+        height: 75px;
+        bottom: 30px;
+        right: 30px;
+      }
+      
+      .whatsapp-float img {
+        width: 38px;
+        height: 38px;
+      }
+      
+      .share-button {
+        width: 60px;
+        height: 60px;
+        top: 30px;
+        right: 30px;
+      }
+      
+      .share-icon {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- Intro con logo -->
+  <div class="intro">
+    <div class="intro-logo">
+      <img src="barber.jpg" alt="Logo Broumin">
+    </div>
+  </div>
+
+  <!-- Perfil principal -->
+  <div class="main">
+    <div class="profile-pic">
+      <img src="qq.jpg" alt="Barbería El Charapa">
+    </div>
+    <div class="name">Barbería El Charapa</div>
+    <div class="desc">Estilo, precisión y elegancia en cada corte ✂️</div>
+
+    <div class="social-links">
+      <a href="https://instagram.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram"></a>
+      <a href="https://tiktok.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046126.png" alt="TikTok"></a>
+      <a href="https://www.google.com/maps" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/535/535239.png" alt="Ubicación"></a>
+      <a href="https://facebook.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook"></a>
+    </div>
+  </div>
+
+  <!-- WhatsApp Flotante Circular -->
+  <a href="https://wa.me/51999999999" target="_blank" class="whatsapp-float">
+    <img src="ww.png" alt="WhatsApp">
+    <div class="whatsapp-text">¡Agenda tu cita!</div>
+  </a>
+
+  <!-- Icono de Compartir Circular Amarillo -->
+  <div class="share-button" id="shareButton">
+    <img src="https://cdn-icons-png.flaticon.com/512/786/786205.png" alt="Compartir" class="share-icon">
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Popup de Compartir -->
+  <div class="share-popup" id="sharePopup">
+    <div class="popup-header">
+      <h3 class="popup-title">Compartir por WhatsApp</h3>
+      <button class="close-popup" id="closePopup">&times;</button>
+    </div>
+    
+    <div class="instructions">
+      Ingresa el código de país + número. Ejemplo: <strong>51 987654321</strong>
+    </div>
+    
+    <div class="country-selector">
+      <div class="flag-container">
+        <span class="fi fi-xx fis country-flag" id="countryFlag"></span>
+        <span class="country-code" id="countryCode">+</span>
+      </div>
+      <input type="tel" class="phone-input" id="phoneInput" placeholder="51 987654321" maxlength="15">
+    </div>
+    
+    <div class="share-actions">
+      <button class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+      <button class="btn btn-primary" id="shareBtn">Compartir</button>
+    </div>
+  </div>
+
+  <script>
+    // Elementos del DOM
+    const shareButton = document.getElementById('shareButton');
+    const sharePopup = document.getElementById('sharePopup');
+    const overlay = document.getElementById('overlay');
+    const closePopup = document.getElementById('closePopup');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const phoneInput = document.getElementById('phoneInput');
+    const countryFlag = document.getElementById('countryFlag');
+    const countryCode = document.getElementById('countryCode');
+
+    // Países y códigos (ordenados por código más común primero)
+    const countries = [
+      { code: '51', flag: 'pe', name: 'Perú' },
+      { code: '54', flag: 'ar', name: 'Argentina' },
+      { code: '56', flag: 'cl', name: 'Chile' },
+      { code: '57', flag: 'co', name: 'Colombia' },
+      { code: '52', flag: 'mx', name: 'México' },
+      { code: '55', flag: 'br', name: 'Brasil' },
+      { code: '58', flag: 've', name: 'Venezuela' },
+      { code: '593', flag: 'ec', name: 'Ecuador' },
+      { code: '1', flag: 'us', name: 'EE.UU.' },
+      { code: '34', flag: 'es', name: 'España' },
+      { code: '49', flag: 'de', name: 'Alemania' },
+      { code: '33', flag: 'fr', name: 'Francia' },
+      { code: '39', flag: 'it', name: 'Italia' },
+      { code: '44', flag: 'gb', name: 'Reino Unido' }
+    ];
+
+    // Estado actual
+    let currentCountry = null;
+
+    // Abrir popup
+    shareButton.addEventListener('click', () => {
+      sharePopup.classList.add('active');
+      overlay.classList.add('active');
+      phoneInput.focus();
+      resetCountryDisplay();
+    });
+
+    // Cerrar popup
+    function closeSharePopup() {
+      sharePopup.classList.remove('active');
+      overlay.classList.remove('active');
+      phoneInput.value = '';
+      resetCountryDisplay();
+    }
+
+    closePopup.addEventListener('click', closeSharePopup);
+    cancelBtn.addEventListener('click', closeSharePopup);
+    overlay.addEventListener('click', closeSharePopup);
+
+    // Resetear display del país
+    function resetCountryDisplay() {
+      countryFlag.className = 'fi fi-xx fis country-flag';
+      countryCode.textContent = '+';
+      currentCountry = null;
+    }
+
+    // Detectar código de país en tiempo real
+    phoneInput.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s/g, '');
+      
+      // Buscar coincidencia de código de país
+      let detectedCountry = null;
+      let detectedCode = '';
+      
+      // Probar códigos de 1 a 3 dígitos
+      for (let i = 3; i >= 1; i--) {
+        const potentialCode = value.substring(0, i);
+        const country = countries.find(c => c.code === potentialCode);
+        
+        if (country) {
+          detectedCountry = country;
+          detectedCode = potentialCode;
+          break;
+        }
+      }
+      
+      if (detectedCountry) {
+        // Actualizar display del país
+        countryFlag.className = `fi fi-${detectedCountry.flag} fis country-flag`;
+        countryCode.textContent = `+${detectedCountry.code}`;
+        currentCountry = detectedCountry;
+        
+        // Remover el código del país del valor mostrado
+        const remainingNumber = value.substring(detectedCode.length);
+        e.target.value = formatPhoneNumber(remainingNumber);
+      } else {
+        // No se detectó código de país
+        resetCountryDisplay();
+        e.target.value = formatPhoneNumber(value);
+      }
+    });
+
+    // Formatear número de teléfono
+    function formatPhoneNumber(number) {
+      const cleanNumber = number.replace(/\D/g, '');
+      
+      if (cleanNumber.length <= 3) {
+        return cleanNumber;
+      } else if (cleanNumber.length <= 6) {
+        return cleanNumber.replace(/(\d{3})(\d{0,3})/, '$1 $2');
+      } else {
+        return cleanNumber.replace(/(\d{3})(\d{3})(\d{0,4})/, '$1 $2 $3');
+      }
+    }
+
+    // Compartir por WhatsApp
+    shareBtn.addEventListener('click', function() {
+      const rawNumber = phoneInput.value.replace(/\s/g, '').replace(/\D/g, '');
+      
+      if (!currentCountry) {
+        alert('Por favor ingresa un código de país válido (ej: 51, 54, 56, etc.)');
+        phoneInput.focus();
+        return;
+      }
+      
+      if (rawNumber.length < 8) {
+        alert('Por favor ingresa un número de teléfono válido (mínimo 8 dígitos)');
+        phoneInput.focus();
+        return;
+      }
+      
+      const fullNumber = currentCountry.code + rawNumber;
+      const message = encodeURIComponent('¡Hola! Te comparto el perfil de Barbería El Charapa 🎯✂️\n\nEstilo, precisión y elegancia en cada corte.\n¡Visítanos!');
+      const url = `https://wa.me/${fullNumber}?text=${message}`;
+      
+      window.open(url, '_blank');
+      closeSharePopup();
+    });
+
+    // Permitir Enter para compartir
+    phoneInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        shareBtn.click();
+      }
+    });
+
+    // Prevenir caracteres no numéricos
+    phoneInput.addEventListener('keydown', function(e) {
+      // Permitir teclas de control
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      
+      // Permitir teclas de navegación
+      if ([8, 9, 13, 16, 17, 18, 19, 20, 27, 33, 34, 35, 36, 37, 38, 39, 40, 45, 46].includes(e.keyCode)) return;
+      
+      // Permitir solo números y espacio
+      if (!((e.keyCode >= 48 && e.keyCode <= 57) || (e.keyCode >= 96 && e.keyCode <= 105) || e.keyCode === 32)) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
